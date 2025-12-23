@@ -1,0 +1,259 @@
+body {
+      background-color: #fafafa;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    #c {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto 80px;
+      border-radius: 12px;
+      z-index: 1;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 40px 0;
+    }
+    .section-title::before,
+    .section-title::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #ccc;
+      margin: 0 10px;
+    }
+    .section-title span {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #000;
+    }
+    /* Top slider styles - unchanged */
+    .slider-container {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      height: 500px;
+      margin: auto;
+      background: #7a7a7a;
+      overflow: hidden;
+    }
+    .slider-wrapper {
+      width: 100%;
+      height: 100%;
+    }
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide.active {
+      opacity: 1;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .slide:hover img {
+      transform: scale(1.02);
+    }
+    .nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 4px;
+    }
+    .nav-button:hover {
+      background: rgba(0, 0, 0, 0.8);
+      transform: translateY(-50%) scale(1.1);
+    }
+    .prev { left: 0; }
+    .next { right: 0; }
+    .dots-container {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .dot.active {
+      background: #fff;
+      border: 2px solid #f4c842;
+      transform: scale(1.2);
+    }
+    @media (max-width: 768px) {
+      .nav-button { width: 40px; height: 40px; font-size: 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-button { width: 35px; height: 35px; font-size: 1rem; }
+    }
+
+    /* Brand list styles */
+    #c ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+    #c li {
+      background-color: white;
+      border-radius: 50%;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+    #c li:hover {
+      transform: scale(1.07);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    #c li a {
+      text-decoration: none;
+      color: inherit;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    #c li img.brand-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #2980b9;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    #c li .icon-overlay {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: #2980b9;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 6px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+    #c li .icon-overlay svg {
+      fill: white;
+      width: 20px;
+      height: 20px;
+    }
+    #c li strong {
+      font-size: 1.15rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+    @media (max-width: 700px) {
+      #c ul {
+        gap: 20px;
+      }
+      #c li {
+        width: 140px;
+        height: 140px;
+      }
+      #c li img.brand-img {
+        width: 90px;
+        height: 90px;
+        border-width: 3px;
+      }
+    }
+    .new-arrivals-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 12px;
+      padding-bottom: 10px;
+      scrollbar-width: none; /* Firefox */
+    }
+    .new-arrivals-slider::-webkit-scrollbar {
+      display: none; /* Chrome, Safari */
+    }
+    .new-arrivals-slider .product-card {
+      flex: 0 0 23%;
+      max-width: 23%;
+    }
+    .new-arrivals-slider .product-card .card {
+      height: 100%;
+    }
+    .new-arrivals-slider-container .nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      width: 40px;
+      height: 60px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 4px;
+      user-select: none;
+    }
+    .new-arrivals-slider-container .nav-button:hover {
+      background: rgba(0,0,0,0.8);
+    }
+    .new-arrivals-slider-container .prev {
+      left: 0;
+    }
+    .new-arrivals-slider-container .next {
+      right: 0;
+    }
+    @media (max-width: 992px) {
+      .new-arrivals-slider .product-card {
+        flex: 0 0 45%;
+        max-width: 45%;
+      }
+    }
+    @media (max-width: 576px) {
+      .new-arrivals-slider .product-card {
+        flex: 0 0 90%;
+        max-width: 90%;
+      }
+    }

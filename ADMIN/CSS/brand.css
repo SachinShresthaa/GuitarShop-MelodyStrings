@@ -1,0 +1,304 @@
+body {
+      background-color: #fafafa;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .page-title {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 30px 0;
+    }
+    
+    .page-title::before,
+    .page-title::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #ccc;
+      margin: 0 10px;
+    }
+    
+    .page-title span {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #000;
+    }
+    
+    .content-wrapper {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    
+    .sidebar {
+      background-color: #f8f9fa;
+      border-right: 1px solid #dee2e6;
+      padding: 20px;
+      min-height: 600px;
+    }
+    
+    .sidebar h5 {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #007bff;
+    }
+    
+    .brand-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .brand-item {
+      margin-bottom: 8px;
+    }
+    
+    .brand-link {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      text-decoration: none;
+      color: #333;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      background-color: transparent;
+      border: 1px solid transparent;
+    }
+    
+    .brand-link:hover {
+      background-color: #e9ecef;
+      color: #007bff;
+      transform: translateX(5px);
+    }
+    
+    .brand-link.active {
+      background-color: #007bff;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+    }
+    
+    .brand-link img {
+      width: 35px;
+      height: 35px;
+      object-fit: cover;
+      margin-right: 12px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .brand-link.active img {
+      border-color: #fff;
+    }
+    
+    .brand-link span {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    
+    .main-content {
+      padding: 30px;
+    }
+    
+    .brand-header {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .brand-header h3 {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    
+    .brand-image {
+      max-height: 150px;
+      max-width: 300px;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .product-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .product-card .card-img-top {
+      height: 250px;
+      object-fit: cover;
+      padding: 10px;
+      width: 100%;
+      transition: transform 0.3s ease;
+    }
+    
+    .product-card:hover .card-img-top {
+      transform: scale(1.05);
+    }
+    
+    .product-card .card-body {
+      padding: 15px;
+      flex-grow: 1;
+    }
+    
+    .product-card .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    
+    .product-card .card-text {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.4;
+    }
+    
+    .product-card .card-footer {
+      background-color: transparent;
+      border-top: none;
+      padding: 15px;
+      margin-top: auto;
+    }
+    
+    .product-card .price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #28a745;
+      margin-bottom: 12px;
+    }
+    
+    .product-card .btn {
+      border: 2px solid #6c757d;
+      font-weight: bold;
+      color: #6c757d;
+      background-color: transparent;
+      transition: all 0.3s ease;
+      width: 100%;
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+    
+    .product-card .btn:hover {
+      background-color: #6c757d;
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .no-products {
+      text-align: center;
+      padding: 60px 20px;
+      color: #dc3545;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    
+    .back-button {
+      background-color: #6c757d;
+      border-color: #6c757d;
+      padding: 10px 24px;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: #fff;
+      display: inline-block;
+    }
+    
+    .back-button:hover {
+      background-color: #545b62;
+      border-color: #545b62;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+      color: #fff;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+      
+      .product-card .card-img-top {
+        height: 200px;
+      }
+      
+      .main-container {
+        padding: 15px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .content-wrapper {
+        display: block;
+      }
+      
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+        min-height: auto;
+      }
+      
+      .products-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      
+      .product-card .card-img-top {
+        height: 250px;
+      }
+      
+      .main-content {
+        padding: 20px;
+      }
+      
+      .page-title span {
+        font-size: 1.3rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .main-container {
+        padding: 10px;
+      }
+      
+      .main-content {
+        padding: 15px;
+      }
+      
+      .page-title span {
+        font-size: 1.2rem;
+      }
+    }
