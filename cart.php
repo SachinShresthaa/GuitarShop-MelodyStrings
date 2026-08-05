@@ -1,10 +1,15 @@
 <?php
-include "header.php";
+// Start the session (needed to check login) BEFORE any HTML/output happens.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit;
 }
+
+include "header.php";
 
 $conn = new mysqli("localhost", "root", "", "guitar_shop");
 if ($conn->connect_error) {
