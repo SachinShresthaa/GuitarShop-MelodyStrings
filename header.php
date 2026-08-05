@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 $cart_count = 0;
 if (!empty($_SESSION['cart'])) {
@@ -45,26 +47,11 @@ if (!empty($_SESSION['cart'])) {
           <li><a href="index.php" <?php echo (basename($_SERVER['PHP_SELF']) == 'index.php') ? 'class="active"' : ''; ?>>Home</a></li>
           <li><a href="products.php" <?php echo (basename($_SERVER['PHP_SELF']) == 'products.php') ? 'class="active"' : ''; ?>>Products</a></li>
           <li><a href="brand.php" <?php echo (basename($_SERVER['PHP_SELF']) == 'brand.php') ? 'class="active"' : ''; ?>>Brands</a></li>
-          <li><a href="contactus.php" <?php echo (basename($_SERVER['PHP_SELF']) == 'contact.php') ? 'class="active"' : ''; ?>>Contact</a></li>
-          <li><a href="aboutus.php" <?php echo (basename($_SERVER['PHP_SELF']) == 'about.php') ? 'class="active"' : ''; ?>>About Us</a></li>
+          <li><a href="contactus.php" <?php echo (basename($_SERVER['PHP_SELF']) == 'contactus.php') ? 'class="active"' : ''; ?>>Contact</a></li>
+          <li><a href="aboutus.php" <?php echo (basename($_SERVER['PHP_SELF']) == 'aboutus.php') ? 'class="active"' : ''; ?>>About Us</a></li>
         </ul>
       </div>
       <div class="right-section">
-        <div class="search-container">
-          <button class="icon-btn" id="searchBtn" aria-label="Search">
-            <svg class="search-icon" viewBox="0 0 24 24" role="img" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-          </button>
-          <div class="search-bar" id="searchBar">
-            <form action="search.php" method="GET" class="search-form">
-              <input type="search" name="q" placeholder="Search guitars, brands..." class="search-input" aria-label="Search products">
-              <button type="submit" class="search-submit">Search</button>
-            </form>
-          </div>
-        </div>
-
         <!-- User Account Container -->
         <div class="user-container">
           <button class="icon-btn" id="userBtn" aria-label="User Account">
@@ -80,7 +67,7 @@ if (!empty($_SESSION['cart'])) {
               <a href="orders.php" class="user-dropdown-item">My Orders</a>
               <hr class="user-dropdown-divider">
               <form method="POST" action="logout.php" style="margin: 0;">
-                <button type="submit" class="user-dropdown-item">Sign Out</button>
+                <button type="submit" class="user-dropdown-item">Log Out</button>
               </form>
             <?php else: ?>
               <button class="user-dropdown-item" id="loginBtn">Login</button>
@@ -104,7 +91,9 @@ foreach ($cart as $qty) {
       class="icon-btn" 
       id="cartBtn" 
       aria-label="Shopping Cart" 
-      onclick="window.location.href='cart.php'">
+      onclick="<?php echo isset($_SESSION['user_id'])
+          ? "window.location.href='cart.php'"
+          : "openLoginModal('Please login to view your cart')"; ?>">
       <svg class="cart-icon" viewBox="0 0 24 24" role="img" aria-hidden="true">
             <circle cx="9" cy="21" r="1" />
             <circle cx="20" cy="21" r="1" />
@@ -135,6 +124,7 @@ foreach ($cart as $qty) {
     <div class="modal-content">
       <button class="close-btn" id="closeLoginBtn" aria-label="Close login modal">&times;</button>
       <h2 id="loginTitle">Login to Melody Strings</h2>
+      <p id="loginModalMessage" class="login-modal-message" style="display:none;"></p>
       <form action="login.php" method="POST">
         <label for="loginEmail">Email:</label>
         <input type="email" id="loginEmail" name="email" required placeholder="Enter your email" />
@@ -169,19 +159,6 @@ foreach ($cart as $qty) {
   </div>
 
   <script>
-    // Search bar toggle
-    const searchBtn = document.getElementById('searchBtn');
-    const searchBar = document.getElementById('searchBar');
-
-    searchBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      searchBar.classList.toggle('active');
-      userDropdown.classList.remove('active');
-      if (searchBar.classList.contains('active')) {
-        searchBar.querySelector('.search-input').focus();
-      }
-    });
-
     // User dropdown toggle
     const userBtn = document.getElementById('userBtn');
     const userDropdown = document.getElementById('userDropdown');
@@ -189,14 +166,10 @@ foreach ($cart as $qty) {
     userBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       userDropdown.classList.toggle('active');
-      searchBar.classList.remove('active');
     });
 
-    // Close dropdowns when clicking outside
+    // Close dropdown when clicking outside
     document.addEventListener('click', (e) => {
-      if (!searchBtn.contains(e.target) && !searchBar.contains(e.target)) {
-        searchBar.classList.remove('active');
-      }
       if (!userBtn.contains(e.target) && !userDropdown.contains(e.target)) {
         userDropdown.classList.remove('active');
       }
@@ -218,16 +191,33 @@ foreach ($cart as $qty) {
       loginModal.setAttribute('aria-hidden', 'true');
       signupModal.setAttribute('aria-hidden', 'true');
       userDropdown.classList.remove('active');
+      const msgEl = document.getElementById('loginModalMessage');
+      msgEl.style.display = 'none';
+      msgEl.textContent = '';
+    }
+
+    function openLoginModal(message) {
+      closeAllModals();
+      const msgEl = document.getElementById('loginModalMessage');
+      if (message) {
+        msgEl.textContent = message;
+        msgEl.style.display = 'block';
+      } else {
+        msgEl.style.display = 'none';
+      }
+      loginModal.style.display = 'block';
+      loginModal.setAttribute('aria-hidden', 'false');
     }
 
     if (loginBtn) {
-      loginBtn.addEventListener('click', () => {
-        loginModal.style.display = 'block';
-        loginModal.setAttribute('aria-hidden', 'false');
-        closeAllModals();
-        loginModal.style.display = 'block';
-        loginModal.setAttribute('aria-hidden', 'false');
-      });
+      loginBtn.addEventListener('click', () => openLoginModal());
+    }
+
+    // If we were redirected here because a protected page requires login
+    // (e.g. login.php?..., cart.php, checkout.php, orders.php), open the
+    // login modal automatically instead of leaving the user guessing.
+    if (new URLSearchParams(window.location.search).get('login') === 'required') {
+      openLoginModal('Please login to continue.');
     }
 
     if (signupBtn) {
@@ -280,7 +270,6 @@ foreach ($cart as $qty) {
     document.addEventListener('keydown', function(event) {
       if (event.key === 'Escape') {
         closeAllModals();
-        searchBar.classList.remove('active');
         userDropdown.classList.remove('active');
       }
     });
