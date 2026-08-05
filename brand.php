@@ -20,7 +20,7 @@ if ($brand_id == 0) {
 }
 
 // Fetch single brand info using prepared statement
-$stmt = $conn->prepare("SELECT name, image FROM brands WHERE id = ?");
+$stmt = $conn->prepare("SELECT name, logo FROM brands WHERE id = ?");
 $stmt->bind_param("i", $brand_id);
 $stmt->execute();
 $brandResult = $stmt->get_result();
