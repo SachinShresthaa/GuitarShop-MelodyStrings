@@ -50,11 +50,6 @@ $_SESSION['checkout_token'] = bin2hex(random_bytes(8)); // Optional: use to veri
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-  <div class="container">
-    <a class="navbar-brand" href="index.php">Melody Strings</a>
-  </div>
-</nav>
 
 <div class="container">
   <h1 class="mb-4">Your Cart</h1>
