@@ -48,18 +48,29 @@ $stmt->close();
 // Save order if successful
 if ($status === 'Completed') {
     $order_token = $_SESSION['checkout_token'] ?? bin2hex(random_bytes(8));
-    $customer_name = $_SESSION['user_name'] ?? ($_SESSION['username'] ?? 'Guest');
-    $customer_email = $_SESSION['user_email'] ?? 'guest@example.com';
-    $cart_data = json_encode($_SESSION['cart_data'] ?? []);
+    $cart_items = $_SESSION['cart_data'] ?? [];
     $total_price = $_SESSION['cart_total'] ?? 0;
-    $item_count = $_SESSION['cart_item_count'] ?? 0;
-    $checkout_time = $_SESSION['checkout_time'] ?? date("Y-m-d H:i:s");
     $order_status = 'confirmed';
 
-    $stmtOrder = $conn->prepare("INSERT INTO orderss (user_id, order_token, customer_name, customer_email, cart_data, total_price, item_count, checkout_time, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmtOrder->bind_param("issssdiss", $user_id, $order_token, $customer_name, $customer_email, $cart_data, $total_price, $item_count, $checkout_time, $order_status);
+    // orders table only has: user_id, order_token, total_price, status (created_at is automatic)
+    $stmtOrder = $conn->prepare("INSERT INTO orders (user_id, order_token, total_price, status) VALUES (?, ?, ?, ?)");
+    $stmtOrder->bind_param("isds", $user_id, $order_token, $total_price, $order_status);
     $stmtOrder->execute();
+    $order_id = $stmtOrder->insert_id;
     $stmtOrder->close();
+
+    // Line items go in order_items, one row per cart item
+    if (!empty($cart_items)) {
+        $stmtItem = $conn->prepare("INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)");
+        foreach ($cart_items as $item) {
+            $product_id = $item['product_id'];
+            $quantity = $item['quantity'];
+            $price = $item['price'];
+            $stmtItem->bind_param("iiid", $order_id, $product_id, $quantity, $price);
+            $stmtItem->execute();
+        }
+        $stmtItem->close();
+    }
 
     // Clear cart
     $conn->query("DELETE FROM cart WHERE user_id = $user_id");
