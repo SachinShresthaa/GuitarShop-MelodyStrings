@@ -194,7 +194,7 @@ table td img {
   <button type="submit" class="btn">Add Product</button>
 </form>
 
-<h2 style="padding-top:40px;">Products List</h2>
+<h2 style="padding-top:40px; text-align:center;">Products List</h2>
 <table border="1" cellpadding="5">
   <tr>
     <th>ID</th>

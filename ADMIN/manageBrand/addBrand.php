@@ -14,8 +14,12 @@ if (isset($_GET['delete_brand'])) {
     exit;
 }
 
-/* ===== ADD BRAND (form submission) ===== */
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+/* ===== ADD BRAND (form submission) =====
+   Only run this when the Add Brand form itself was submitted (i.e. brand_name
+   is present). This file gets included alongside addProduct.php on the same
+   admin dashboard page, so without this check, submitting the Add Product
+   form (also a POST) would trigger this block too with missing fields. */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['brand_name'], $_FILES['brand_logo'])) {
     $brand_name = $conn->real_escape_string($_POST['brand_name']);
     $logo_name  = basename($_FILES['brand_logo']['name']);
     $logo_path  = '../images/' . $logo_name;

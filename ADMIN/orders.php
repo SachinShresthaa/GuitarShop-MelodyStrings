@@ -4,16 +4,44 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-// Fetch all orders
-$result = $conn->query("SELECT * FROM orderss ORDER BY checkout_time DESC");
+// Fetch all orders, joined with users for customer name/email
+$result = $conn->query("
+    SELECT o.id, o.user_id, o.order_token, o.total_price, o.status, o.created_at,
+           u.name AS customer_name, u.email AS customer_email
+    FROM orders o
+    LEFT JOIN users u ON o.user_id = u.id
+    ORDER BY o.created_at DESC
+");
 
-// Calculate total products count
+// Fetch all order_items (with product name) and group them by order_id
+$itemsByOrder = [];
+$resItems = $conn->query("
+    SELECT oi.order_id, oi.product_id, oi.quantity, oi.price, p.name AS product_name
+    FROM order_items oi
+    LEFT JOIN products p ON oi.product_id = p.id
+");
+if ($resItems && $resItems->num_rows > 0) {
+    while ($it = $resItems->fetch_assoc()) {
+        $itemsByOrder[$it['order_id']][] = $it;
+    }
+}
+
+// Attach item_count / cart_data / checkout_time to each order, and total up products ordered
 $totalProducts = 0;
 $orders = [];
 if ($result && $result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
+        $items = $itemsByOrder[$row['id']] ?? [];
+        $qtySum = 0;
+        foreach ($items as $it) {
+            $qtySum += (int)$it['quantity'];
+        }
+        $row['item_count'] = $qtySum;
+        $row['cart_data'] = json_encode($items);
+        $row['checkout_time'] = $row['created_at'];
+
         $orders[] = $row;
-        $totalProducts += (int)$row['item_count'];
+        $totalProducts += $qtySum;
     }
 }
 
@@ -166,8 +194,8 @@ a.details-link:hover {
           <td><?= htmlspecialchars($order['id']) ?></td>
           <td><?= htmlspecialchars($order['user_id']) ?></td>
           <td><?= htmlspecialchars($order['order_token']) ?></td>
-          <td><?= htmlspecialchars($order['customer_name']) ?></td>
-          <td><?= htmlspecialchars($order['customer_email']) ?></td>
+          <td><?= htmlspecialchars($order['customer_name'] ?? 'N/A') ?></td>
+          <td><?= htmlspecialchars($order['customer_email'] ?? 'N/A') ?></td>
           <td><?= number_format($order['total_price'], 2) ?></td>
           <td><?= htmlspecialchars($order['item_count']) ?></td>
           <td><?= htmlspecialchars($order['checkout_time']) ?></td>

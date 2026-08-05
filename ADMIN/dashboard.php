@@ -12,7 +12,7 @@
     $total_products = $dataProducts['total_products'];
 
     // Total Orders
-    $resultOrders = mysqli_query($conn, "SELECT COUNT(*) AS total_orderss FROM orderss");
+    $resultOrders = mysqli_query($conn, "SELECT COUNT(*) AS total_orderss FROM orders");
     $dataOrders = mysqli_fetch_assoc($resultOrders);
     $total_orderss = $dataOrders['total_orderss'];
 ?>
